@@ -1,0 +1,355 @@
+local player = game.Players.LocalPlayer
+
+-- ===== СОЗДАНИЕ ГЛАВНОГО GUI =====
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MineShadow"
+screenGui.Parent = player.PlayerGui
+screenGui.ResetOnSpawn = false
+
+-- ===== ОСНОВНОЕ МЕНЮ =====
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 350)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -175)
+mainFrame.BackgroundColor3 = Color3.new(0.15, 0.02, 0.02)
+mainFrame.BackgroundTransparency = 0.05
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Visible = false
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 20)
+mainCorner.Parent = mainFrame
+
+-- ===== ТЕНИ ДЛЯ МЕНЮ =====
+local shadowData = {
+    {0.8, 4, 0.2},
+    {0.6, 8, 0.4},
+    {0.4, 14, 0.6},
+    {0.2, 20, 0.8}
+}
+
+for _, data in ipairs(shadowData) do
+    local shadow = Instance.new("UIStroke")
+    shadow.Color = Color3.new(data[1], 0, 0)
+    shadow.Thickness = data[2]
+    shadow.Transparency = data[3]
+    shadow.Parent = mainFrame
+end
+
+-- ===== ЗАГОЛОВОК =====
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 60)
+title.Position = UDim2.new(0, 0, 0, 15)
+title.BackgroundTransparency = 1
+title.Text = "MineShadow"
+title.TextColor3 = Color3.new(1, 0, 0)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.TextStrokeTransparency = 0.2
+title.TextStrokeColor3 = Color3.new(0.3, 0, 0)
+title.Parent = mainFrame
+
+-- ===== ПОДЗАГОЛОВОК =====
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, 0, 0, 20)
+subtitle.Position = UDim2.new(0, 0, 0, 80)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "⸻ ScriptXmines ⸻"
+subtitle.TextColor3 = Color3.new(0.8, 0.2, 0.2)
+subtitle.TextScaled = true
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextTransparency = 0.3
+subtitle.Parent = mainFrame
+
+-- ===== РАЗДЕЛИТЕЛЬ =====
+local divider = Instance.new("Frame")
+divider.Size = UDim2.new(0.9, 0, 0, 1)
+divider.Position = UDim2.new(0.05, 0, 0.3, 0)
+divider.BackgroundColor3 = Color3.new(0.8, 0, 0)
+divider.BackgroundTransparency = 0.4
+divider.Parent = mainFrame
+
+-- ===== КНОПКА КАТЕГОРИИ "НОУКЛИП" =====
+local noclipButton = Instance.new("TextButton")
+noclipButton.Size = UDim2.new(0.2, 0, 0, 25)
+noclipButton.Position = UDim2.new(0.05, 0, 0.38, 0)
+noclipButton.Text = "НОУКЛИП"
+noclipButton.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+noclipButton.TextColor3 = Color3.new(1, 0.3, 0)
+noclipButton.BorderSizePixel = 0
+noclipButton.TextScaled = true
+noclipButton.Font = Enum.Font.GothamBold
+noclipButton.Parent = mainFrame
+
+-- ===== КОНТЕЙНЕР ДЛЯ NOCLIP =====
+local noclipContainer = Instance.new("Frame")
+noclipContainer.Size = UDim2.new(0.7, 0, 0, 200)
+noclipContainer.Position = UDim2.new(0.25, 0, 0.38, 0)
+noclipContainer.BackgroundTransparency = 1
+noclipContainer.Visible = false
+noclipContainer.Parent = mainFrame
+
+local noclipScroll = Instance.new("ScrollingFrame")
+noclipScroll.Size = UDim2.new(1, 0, 1, 0)
+noclipScroll.BackgroundTransparency = 1
+noclipScroll.CanvasSize = UDim2.new(0, 0, 0, 100)
+noclipScroll.ScrollBarThickness = 4
+noclipScroll.ScrollBarImageColor3 = Color3.new(0.8, 0, 0)
+noclipScroll.Parent = noclipContainer
+
+-- ===== ФУНКЦИЯ NOCLIP =====
+local noclipFrame = Instance.new("Frame")
+noclipFrame.Size = UDim2.new(0.9, 0, 0, 30)
+noclipFrame.Position = UDim2.new(0.05, 0, 0, 0.02)
+noclipFrame.BackgroundTransparency = 1
+noclipFrame.Parent = noclipScroll
+
+local noclipLabel = Instance.new("TextLabel")
+noclipLabel.Size = UDim2.new(0.6, 0, 1, 0)
+noclipLabel.Position = UDim2.new(0, 0, 0, 0)
+noclipLabel.BackgroundTransparency = 1
+noclipLabel.Text = "🚪 NOCLIP"
+noclipLabel.TextColor3 = Color3.new(1, 1, 1)
+noclipLabel.TextScaled = true
+noclipLabel.Font = Enum.Font.Gotham
+noclipLabel.TextXAlignment = Enum.TextXAlignment.Left
+noclipLabel.Parent = noclipFrame
+
+local noclipSwitchBg = Instance.new("Frame")
+noclipSwitchBg.Size = UDim2.new(0.2, 0, 0.6, 0)
+noclipSwitchBg.Position = UDim2.new(0.75, 0, 0.2, 0)
+noclipSwitchBg.BackgroundColor3 = Color3.new(0.3, 0.3, 0.3)
+noclipSwitchBg.BorderSizePixel = 0
+noclipSwitchBg.Parent = noclipFrame
+
+local noclipSwitchBgCorner = Instance.new("UICorner")
+noclipSwitchBgCorner.CornerRadius = UDim.new(1, 0)
+noclipSwitchBgCorner.Parent = noclipSwitchBg
+
+local noclipKnob = Instance.new("TextButton")
+noclipKnob.Size = UDim2.new(0, 18, 0, 18)
+noclipKnob.Position = UDim2.new(0, 2, 0.5, -9)
+noclipKnob.Text = ""
+noclipKnob.BackgroundColor3 = Color3.new(1, 1, 1)
+noclipKnob.BorderSizePixel = 0
+noclipKnob.Parent = noclipSwitchBg
+
+local noclipKnobCorner = Instance.new("UICorner")
+noclipKnobCorner.CornerRadius = UDim.new(1, 0)
+noclipKnobCorner.Parent = noclipKnob
+
+local noclipState = false
+
+noclipKnob.MouseButton1Click:Connect(function()
+    noclipState = not noclipState
+    noclipKnob.Position = noclipState and UDim2.new(1, -20, 0.5, -9) or UDim2.new(0, 2, 0.5, -9)
+    noclipSwitchBg.BackgroundColor3 = noclipState and Color3.new(0, 0.8, 0) or Color3.new(0.3, 0.3, 0.3)
+end)
+
+-- ===== ЛОГИКА NOCLIP =====
+game:GetService("RunService").Stepped:Connect(function()
+    if noclipState and player.Character then
+        for _, part in pairs(player.Character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    elseif not noclipState and player.Character then
+        for _, part in pairs(player.Character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = true
+            end
+        end
+    end
+end)
+
+-- ===== КНОПКА КАТЕГОРИИ "ТП К ИГРОКАМ" =====
+local teleportButton = Instance.new("TextButton")
+teleportButton.Size = UDim2.new(0.2, 0, 0, 25)
+teleportButton.Position = UDim2.new(0.05, 0, 0.44, 0)
+teleportButton.Text = "ТП К ИГР."
+teleportButton.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+teleportButton.TextColor3 = Color3.new(1, 0.3, 0)
+teleportButton.BorderSizePixel = 0
+teleportButton.TextScaled = true
+teleportButton.Font = Enum.Font.GothamBold
+teleportButton.Parent = mainFrame
+
+-- ===== КОНТЕЙНЕР ДЛЯ ТЕЛЕПОРТА =====
+local teleportContainer = Instance.new("Frame")
+teleportContainer.Size = UDim2.new(0.7, 0, 0, 200)
+teleportContainer.Position = UDim2.new(0.25, 0, 0.38, 0)
+teleportContainer.BackgroundTransparency = 1
+teleportContainer.Visible = false
+teleportContainer.Parent = mainFrame
+
+local teleportScroll = Instance.new("ScrollingFrame")
+teleportScroll.Size = UDim2.new(1, 0, 1, 0)
+teleportScroll.BackgroundTransparency = 1
+teleportScroll.CanvasSize = UDim2.new(0, 0, 0, 300)
+teleportScroll.ScrollBarThickness = 4
+teleportScroll.ScrollBarImageColor3 = Color3.new(0.8, 0, 0)
+teleportScroll.Parent = teleportContainer
+
+-- ===== ФУНКЦИЯ ОБНОВЛЕНИЯ СПИСКА ИГРОКОВ =====
+local function updatePlayerList()
+    for _, child in pairs(teleportScroll:GetChildren()) do
+        if child:IsA("TextButton") then
+            child:Destroy()
+        end
+    end
+
+    local players = game:GetService("Players"):GetPlayers()
+    local yPosition = 0.02
+
+    for _, targetPlayer in pairs(players) do
+        if targetPlayer ~= player then
+            local playerButton = Instance.new("TextButton")
+            playerButton.Size = UDim2.new(0.9, 0, 0, 30)
+            playerButton.Position = UDim2.new(0.05, 0, 0, yPosition)
+            playerButton.Text = targetPlayer.Name
+            playerButton.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+            playerButton.TextColor3 = Color3.new(1, 0.5, 0.2)
+            playerButton.BorderSizePixel = 0
+            playerButton.TextScaled = true
+            playerButton.Font = Enum.Font.Gotham
+            playerButton.Parent = teleportScroll
+
+            playerButton.MouseButton1Click:Connect(function()
+                local rootPart = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+                if rootPart and targetPlayer.Character and targetPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                    rootPart.CFrame = targetPlayer.Character.HumanoidRootPart.CFrame + Vector3.new(0, 3, 0)
+                end
+            end)
+
+            yPosition = yPosition + 0.1
+        end
+    end
+
+    teleportScroll.CanvasSize = UDim2.new(0, 0, 0, yPosition * 10 + 50)
+end
+
+updatePlayerList()
+
+game:GetService("Players").PlayerAdded:Connect(function()
+    wait(0.5)
+    updatePlayerList()
+end)
+
+game:GetService("Players").PlayerRemoved:Connect(function()
+    wait(0.5)
+    updatePlayerList()
+end)
+
+-- ===== ПЕРЕКЛЮЧЕНИЕ КАТЕГОРИЙ =====
+local activeContainer = nil
+local activeButton = nil
+
+local function toggleCategory(container, button)
+    if activeContainer == container then
+        container.Visible = false
+        button.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+        activeContainer = nil
+        activeButton = nil
+        return
+    end
+
+    if activeContainer then
+        activeContainer.Visible = false
+        if activeButton then
+            activeButton.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+        end
+    end
+
+    container.Visible = true
+    button.BackgroundColor3 = Color3.new(0.4, 0.05, 0.05)
+    activeContainer = container
+    activeButton = button
+end
+
+noclipButton.MouseButton1Click:Connect(function()
+    toggleCategory(noclipContainer, noclipButton)
+end)
+
+teleportButton.MouseButton1Click:Connect(function()
+    toggleCategory(teleportContainer, teleportButton)
+    updatePlayerList()
+end)
+
+-- ===== КНОПКА ЗАКРЫТИЯ (🔥) =====
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 35, 0, 35)
+closeButton.Position = UDim2.new(1, -42, 0, 10)
+closeButton.Text = "🔥"
+closeButton.TextColor3 = Color3.new(1, 0.5, 0)
+closeButton.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+closeButton.BackgroundTransparency = 0.2
+closeButton.TextScaled = true
+closeButton.Font = Enum.Font.GothamBold
+closeButton.Visible = false
+closeButton.Parent = mainFrame
+
+local closeButtonCorner = Instance.new("UICorner")
+closeButtonCorner.CornerRadius = UDim.new(1, 0)
+closeButtonCorner.Parent = closeButton
+
+local closeButtonShadow = Instance.new("UIStroke")
+closeButtonShadow.Color = Color3.new(1, 0.3, 0)
+closeButtonShadow.Thickness = 2
+closeButtonShadow.Transparency = 0.3
+closeButtonShadow.Parent = closeButton
+
+-- ===== КНОПКА ОТКРЫТИЯ (Scripts) =====
+local openButton = Instance.new("TextButton")
+openButton.Size = UDim2.new(0, 70, 0, 70)
+openButton.Position = UDim2.new(0, 20, 0, 20)
+openButton.Text = "Scripts"
+openButton.TextColor3 = Color3.new(1, 0.6, 0)
+openButton.BackgroundColor3 = Color3.new(0.5, 0, 0)
+openButton.BackgroundTransparency = 0.1
+openButton.BorderSizePixel = 0
+openButton.TextScaled = true
+openButton.Font = Enum.Font.GothamBold
+openButton.Visible = true
+openButton.Parent = screenGui
+
+local openButtonCorner = Instance.new("UICorner")
+openButtonCorner.CornerRadius = UDim.new(1, 0)
+openButtonCorner.Parent = openButton
+
+local openButtonShadow1 = Instance.new("UIStroke")
+openButtonShadow1.Color = Color3.new(0.8, 0, 0)
+openButtonShadow1.Thickness = 3
+openButtonShadow1.Transparency = 0.2
+openButtonShadow1.Parent = openButton
+
+local openButtonShadow2 = Instance.new("UIStroke")
+openButtonShadow2.Color = Color3.new(1, 0.3, 0)
+openButtonShadow2.Thickness = 8
+openButtonShadow2.Transparency = 0.5
+openButtonShadow2.Parent = openButton
+
+-- ===== ОТКРЫТИЕ МЕНЮ =====
+openButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = true
+    closeButton.Visible = true
+    openButton.Visible = false
+end)
+
+-- ===== ЗАКРЫТИЕ МЕНЮ =====
+closeButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = false
+    closeButton.Visible = false
+    openButton.Visible = true
+
+    if activeContainer then
+        activeContainer.Visible = false
+        if activeButton then
+            activeButton.BackgroundColor3 = Color3.new(0.2, 0.02, 0.02)
+        end
+        activeContainer = nil
+        activeButton = nil
+    end
+end)
